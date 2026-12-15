@@ -1,0 +1,52 @@
+:root {
+  --color-background: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-primary: #008c91;
+  --color-secondary: #d94e91;
+  --color-lavender: #9285c5;
+  --color-dark: #294d60;
+  --color-text: #263746;
+  --color-muted: #7b8794;
+  --color-border: #e3e8ed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, 'Segoe UI', Arial, sans-serif;
+  color: var(--color-text);
+
+  background-image:
+    linear-gradient(
+      310deg,
+      rgba(0, 140, 145, 0.27) 0%,
+      rgba(0, 140, 145, 0.27) 13%,
+      transparent 13%,
+      transparent 46%,
+      rgba(217, 78, 145, 0.26) 46%,
+      rgba(217, 78, 145, 0.26) 100%
+    ),
+    linear-gradient(
+      21deg,
+      rgba(146, 133, 197, 0.23) 0%,
+      rgba(146, 133, 197, 0.23) 47%,
+      transparent 47%,
+      transparent 82%,
+      rgba(41, 77, 96, 0.3) 82%,
+      rgba(41, 77, 96, 0.3) 100%
+    ),
+    linear-gradient(90deg, rgba(123, 135, 148, 0), rgba(123, 135, 148, 0));
+}
+
+button,
+input {
+  font: inherit;
+}
