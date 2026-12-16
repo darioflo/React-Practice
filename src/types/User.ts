@@ -6,7 +6,9 @@ export interface User {
 }
 
 export interface UserFormProps {
-  onAddUser: (user: NewUser) => void;
+  onAddUser: (user: NewUser) => boolean;
+  existEmail: boolean;
+  clearEmailError: () => void;
 }
 
 export interface UserListProps {
@@ -19,6 +21,14 @@ export interface UserFiltersProps {
   filterByAll: () => void;
   filterByActive: () => void;
   filterByInactive: () => void;
+  filter: string;
+}
+
+export interface UserStatsProps {
+  all: number;
+  active: number;
+  inactive: number;
 }
 
 export type NewUser = Omit<User, 'id' | 'activo'>;
+export type UserFilter = 'all' | 'active' | 'inactive';

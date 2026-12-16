@@ -1,0 +1,50 @@
+.user-filters {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin: 24px auto;
+  padding: 5px;
+  background: #edf1f4;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+}
+
+.user-filters__button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-dark);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.user-filters__button:hover {
+  background: rgba(0, 140, 145, 0.09);
+  color: var(--color-primary);
+}
+
+.user-filters__button.active {
+  background: var(--color-primary);
+  color: #ffffff;
+  box-shadow: 0 3px 8px rgba(0, 140, 145, 0.2);
+}
+
+.user-filters__button:focus-visible {
+  outline: 3px solid rgba(146, 133, 197, 0.35);
+  outline-offset: 2px;
+}
+
+@media (max-width: 400px) {
+  .user-filters {
+    width: 100%;
+  }
+
+  .user-filters__button {
+    flex: 1;
+    padding: 10px 8px;
+  }
+}
