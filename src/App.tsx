@@ -5,6 +5,10 @@ import type { NewUser, User, UserFilter } from './types/User';
 import UserList from './components/UserList/UserList';
 import UserFilters from './components/UserFilters/UserFilters';
 import UserStats from './components/UserStats/UserStats';
+import ApiUsers from './components/ApiUsers/ApiUsers';
+import ApiPostAxios from './components/ApiUsersAxios/ApiPostAxios';
+import UseRefPractice from './components/UseRefPractice/UseRefPractice';
+import { useAuth } from './context/ContextAuth';
 
 function App() {
   const storedUsers = localStorage.getItem('users');
@@ -13,6 +17,8 @@ function App() {
   );
   const [filter, setFilter] = useState<UserFilter>('all');
   const [emailExist, setEmailExist] = useState<boolean>(false);
+  const { token, setToken } = useAuth();
+
   const addUser = (user: NewUser) => {
     const existEmail = users.some(userSaved => userSaved.email === user.email);
     if (existEmail) {
@@ -81,31 +87,47 @@ function App() {
   }, [users]);
 
   return (
-    <section>
-      <UserFilters
-        filterByAll={filterByAll}
-        filterByActive={filterByActive}
-        filterByInactive={filterByInactive}
-        filter={filter}
-      />
-      <div className='element-box'>
-        <UserStats
-          all={users.length}
-          active={userActives}
-          inactive={userInactives}
-        />
-        <UserForm
-          onAddUser={addUser}
-          existEmail={emailExist}
-          clearEmailError={clearEmailError}
-        ></UserForm>
+    <>
+      <div className='floating-panels'>
+        <div className='floating-panel token-panel'>
+          <p className='token-panel__value'>TOKEN: {token}</p>
+          <button
+            className='token-panel__button'
+            onClick={() => setToken(String(Date.now()))}
+          >
+            Obtener token
+          </button>
+        </div>
+        <UseRefPractice />
       </div>
-      <UserList
-        users={visibleUsers}
-        deleteUser={deleteUser}
-        toggleUser={toggleUser}
-      />
-    </section>
+      <section>
+        <UserFilters
+          filterByAll={filterByAll}
+          filterByActive={filterByActive}
+          filterByInactive={filterByInactive}
+          filter={filter}
+        />
+        <div className='element-box'>
+          <UserStats
+            all={users.length}
+            active={userActives}
+            inactive={userInactives}
+          />
+          <UserForm
+            onAddUser={addUser}
+            existEmail={emailExist}
+            clearEmailError={clearEmailError}
+          ></UserForm>
+        </div>
+        <UserList
+          users={visibleUsers}
+          deleteUser={deleteUser}
+          toggleUser={toggleUser}
+        />
+        <ApiUsers />
+        <ApiPostAxios />
+      </section>
+    </>
   );
 }
 

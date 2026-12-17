@@ -1,0 +1,63 @@
+.floating-panels {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: min(22rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.floating-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  box-shadow: 0 0.5rem 1.5rem rgba(41, 77, 96, 0.18);
+}
+
+.token-panel__value {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--color-dark);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.floating-panel button {
+  padding: 0.65rem 0.9rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--color-primary);
+  color: var(--color-surface);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
+}
+
+.floating-panel button:hover {
+  background: var(--color-dark);
+  transform: translateY(-1px);
+}
+
+.floating-panel button:focus-visible {
+  outline: 3px solid var(--color-lavender);
+  outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+  .floating-panels {
+    top: 0.75rem;
+    right: 0.75rem;
+    max-height: calc(100vh - 1.5rem);
+  }
+}
