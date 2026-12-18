@@ -9,6 +9,9 @@ import ApiUsers from './components/ApiUsers/ApiUsers';
 import ApiPostAxios from './components/ApiUsersAxios/ApiPostAxios';
 import UseRefPractice from './components/UseRefPractice/UseRefPractice';
 import { useAuth } from './context/ContextAuth';
+import StopWatch from './components/StopWatch/StopWatch';
+import UseMemoPractice from './components/UseMemoPractice/UseMemoPractice';
+import ProductSeacrh from './components/ProductSearch/ProductSearch';
 
 function App() {
   const storedUsers = localStorage.getItem('users');
@@ -88,7 +91,7 @@ function App() {
 
   return (
     <>
-      <div className='floating-panels'>
+      <div className='token-panel-container'>
         <div className='floating-panel token-panel'>
           <p className='token-panel__value'>TOKEN: {token}</p>
           <button
@@ -98,7 +101,11 @@ function App() {
             Obtener token
           </button>
         </div>
+      </div>
+      <div className='floating-panels'>
         <UseRefPractice />
+        <StopWatch />
+        <UseMemoPractice />
       </div>
       <section>
         <UserFilters
@@ -124,6 +131,7 @@ function App() {
           deleteUser={deleteUser}
           toggleUser={toggleUser}
         />
+        <ProductSeacrh />
         <ApiUsers />
         <ApiPostAxios />
       </section>

@@ -7,6 +7,13 @@ const api = axios.create({
     'Content-Type': 'application/json'
   }
 });
+const apiDrinks = axios.create({
+  baseURL: 'https://www.thecocktaildb.com/api/json/v1/1',
+  timeout: 10000,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+});
 
 api.interceptors.request.use(config => {
   config.headers['X-App-Source'] = 'React-Logic-Lab';
@@ -33,3 +40,4 @@ api.interceptors.response.use(
 );
 
 export default api;
+export { apiDrinks };

@@ -1,0 +1,68 @@
+.timer {
+  width: 280px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(41, 77, 96, 0.1);
+}
+
+.timer p {
+  width: 100%;
+  padding: 24px 12px;
+  margin: 0;
+  text-align: center;
+  font-size: 52px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 3px;
+  color: var(--color-dark);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+}
+
+.timer .buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  width: 100%;
+}
+
+.timer .button {
+  flex: 1;
+  min-width: 75px;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 9px;
+  color: white;
+  background: var(--color-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.timer .button:hover {
+  transform: translateY(-2px);
+  opacity: 0.88;
+}
+
+.timer .button:active {
+  transform: translateY(0);
+}
+
+.timer .button:nth-child(2) {
+  background: var(--color-secondary);
+}
+
+.timer .button:nth-child(3) {
+  background: var(--color-dark);
+}
