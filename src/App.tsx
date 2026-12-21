@@ -12,6 +12,7 @@ import { useAuth } from './context/ContextAuth';
 import StopWatch from './components/StopWatch/StopWatch';
 import UseMemoPractice from './components/UseMemoPractice/UseMemoPractice';
 import ProductSeacrh from './components/ProductSearch/ProductSearch';
+import PlayerDashboard from './components/PlayerDashboard/PlayerDashboard';
 
 function App() {
   const storedUsers = localStorage.getItem('users');
@@ -131,6 +132,7 @@ function App() {
           deleteUser={deleteUser}
           toggleUser={toggleUser}
         />
+        <PlayerDashboard />
         <ProductSeacrh />
         <ApiUsers />
         <ApiPostAxios />

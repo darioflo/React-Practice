@@ -1,0 +1,217 @@
+.search,
+.list {
+  width: min(100% - 2rem, 75rem);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.search {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.25rem;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  box-shadow: 0 5px 18px rgba(41, 77, 96, 0.08);
+}
+
+.search label {
+  color: var(--color-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.search input {
+  width: 100%;
+  min-width: 0;
+  padding: 0.75rem 0.875rem;
+  color: var(--color-text);
+  background: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.search input:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 140, 145, 0.16);
+}
+
+.list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 0;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: minmax(8rem, 1.5fr) repeat(6, minmax(5rem, 1fr));
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 1.25rem;
+  list-style: none;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  box-shadow: 0 5px 18px rgba(41, 77, 96, 0.06);
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.list li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(41, 77, 96, 0.1);
+}
+
+.list h3,
+.list h4 {
+  min-width: 0;
+  margin: 0;
+}
+
+.list h3 {
+  color: var(--color-dark);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.list h4 {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.list h4::before {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--color-primary);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.list h4:nth-of-type(1)::before {
+  content: 'Equipo';
+}
+
+.list h4:nth-of-type(2)::before {
+  content: 'Posición';
+}
+
+.list h4:nth-of-type(3)::before {
+  content: 'Minutos';
+}
+
+.list h4:nth-of-type(4)::before {
+  content: 'Goles';
+}
+
+.list h4:nth-of-type(5)::before {
+  content: 'Asistencias';
+}
+
+.list h4:nth-of-type(6)::before {
+  content: 'Rating';
+}
+
+.list > div {
+  padding: 1.5rem;
+  color: var(--color-muted);
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+}
+
+.list > div p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .list li {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .list h3 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .search,
+  .list {
+    width: calc(100% - 1.5rem);
+  }
+
+  .search {
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+
+  .list li {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 0.75rem;
+    padding: 1rem;
+  }
+}
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: min(100% - 2rem, 75rem);
+  margin: 0 auto 1.25rem;
+  padding: 1.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  box-shadow: 0 5px 18px rgba(41, 77, 96, 0.08);
+}
+
+.filters__field {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.filters__field label {
+  color: var(--color-dark);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.filters__field select {
+  width: 100%;
+  padding: 0.75rem 2.5rem 0.75rem 0.875rem;
+  color: var(--color-text);
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.filters__field select:focus-visible {
+  border-color: var(--color-primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(0, 140, 145, 0.16);
+}
+
+@media (max-width: 480px) {
+  .filters {
+    width: calc(100% - 1.5rem);
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}
