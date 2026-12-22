@@ -13,6 +13,7 @@ import StopWatch from './components/StopWatch/StopWatch';
 import UseMemoPractice from './components/UseMemoPractice/UseMemoPractice';
 import ProductSeacrh from './components/ProductSearch/ProductSearch';
 import PlayerDashboard from './components/PlayerDashboard/PlayerDashboard';
+import UseReducePractice from './components/UseReducePractice/UseReducePractice';
 
 function App() {
   const storedUsers = localStorage.getItem('users');
@@ -103,6 +104,7 @@ function App() {
           </button>
         </div>
       </div>
+      <UseReducePractice />
       <div className='floating-panels'>
         <UseRefPractice />
         <StopWatch />

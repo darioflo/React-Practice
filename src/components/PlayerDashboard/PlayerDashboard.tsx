@@ -28,6 +28,34 @@ export default function PlayerDashboard() {
     return copyPlayers;
   }, [name, filterBy, filterValue, sortBy]);
 
+  const statsPlayers = useMemo(() => {
+    const totalPlayers: number = searchPlayers.length;
+    const totalGoals: number = searchPlayers.reduce(
+      (acumulador, jugador) => (acumulador += jugador.goals),
+      0
+    );
+    const averageRating: number =
+      searchPlayers.length === 0
+        ? 0
+        : Math.round(
+            searchPlayers.reduce((acumulador, jugador) => {
+              return (acumulador += jugador.rating);
+            }, 0) / searchPlayers.length
+          );
+    let maxStriker: Player | undefined = searchPlayers[0];
+    searchPlayers.forEach(player => {
+      if (maxStriker && maxStriker.goals < player.goals) {
+        maxStriker = player;
+      }
+    });
+    return {
+      totalPlayers,
+      totalGoals,
+      averageRating,
+      maxStriker
+    };
+  }, [searchPlayers]);
+
   return (
     <section>
       <div className='search'>
@@ -129,6 +157,46 @@ export default function PlayerDashboard() {
             </li>
           ))
         )}
+      </div>
+
+      <div className='statistics'>
+        <h2 className='statistics__title'>Estadísticas generales</h2>
+
+        <div className='statistics__grid'>
+          <article className='stat-card'>
+            <span className='stat-card__label'>Jugadores</span>
+            <strong className='stat-card__value'>
+              {statsPlayers.totalPlayers}
+            </strong>
+            <span className='stat-card__description'>
+              Jugadores encontrados
+            </span>
+          </article>
+
+          <article className='stat-card'>
+            <span className='stat-card__label'>Goles totales</span>
+            <strong className='stat-card__value'>
+              {statsPlayers.totalGoals}
+            </strong>
+            <span className='stat-card__description'>Goles acumulados</span>
+          </article>
+
+          <article className='stat-card'>
+            <span className='stat-card__label'>Rating promedio</span>
+            <strong className='stat-card__value'>
+              {statsPlayers.averageRating}
+            </strong>
+            <span className='stat-card__description'>Calificación media</span>
+          </article>
+
+          <article className='stat-card stat-card--top-player'>
+            <span className='stat-card__label'>Máximo goleador</span>
+            <strong className='stat-card__value'>
+              {statsPlayers.maxStriker?.name ?? 'No existe máximo goleador'}
+            </strong>
+            <span className='stat-card__description'>Jugador destacado</span>
+          </article>
+        </div>
       </div>
     </section>
   );
