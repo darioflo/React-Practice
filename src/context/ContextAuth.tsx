@@ -9,8 +9,19 @@ export default function AuthProvider({
   children: React.ReactNode;
 }) {
   const [token, setToken] = useState<string | null>(null);
+  const login = (email: string, password: string) => {
+    if (email && password) {
+      setToken(String(Date.now()));
+    }
+  };
+  const logout = () => {
+    setToken(null);
+  };
+  const isAuthenticated = token !== null;
   return (
-    <AuthContext.Provider value={{ token, setToken }}>
+    <AuthContext.Provider
+      value={{ token, setToken, login, logout, isAuthenticated }}
+    >
       {children}
     </AuthContext.Provider>
   );

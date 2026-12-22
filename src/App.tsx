@@ -7,13 +7,12 @@ import UserFilters from './components/UserFilters/UserFilters';
 import UserStats from './components/UserStats/UserStats';
 import ApiUsers from './components/ApiUsers/ApiUsers';
 import ApiPostAxios from './components/ApiUsersAxios/ApiPostAxios';
-import UseRefPractice from './components/UseRefPractice/UseRefPractice';
-import { useAuth } from './context/ContextAuth';
-import StopWatch from './components/StopWatch/StopWatch';
-import UseMemoPractice from './components/UseMemoPractice/UseMemoPractice';
 import ProductSeacrh from './components/ProductSearch/ProductSearch';
 import PlayerDashboard from './components/PlayerDashboard/PlayerDashboard';
 import UseReducePractice from './components/UseReducePractice/UseReducePractice';
+import CarShop from './components/CarShop/CarShop';
+import { useAuth } from './context/ContextAuth';
+import LoginComponent from './components/Login/LoginComponent';
 
 function App() {
   const storedUsers = localStorage.getItem('users');
@@ -22,7 +21,7 @@ function App() {
   );
   const [filter, setFilter] = useState<UserFilter>('all');
   const [emailExist, setEmailExist] = useState<boolean>(false);
-  const { token, setToken } = useAuth();
+  const { login, isAuthenticated, logout } = useAuth();
 
   const addUser = (user: NewUser) => {
     const existEmail = users.some(userSaved => userSaved.email === user.email);
@@ -91,25 +90,13 @@ function App() {
     localStorage.setItem('users', JSON.stringify(users));
   }, [users]);
 
-  return (
+  return !isAuthenticated ? (
+    <LoginComponent login={login} logout={logout} />
+  ) : (
     <>
-      <div className='token-panel-container'>
-        <div className='floating-panel token-panel'>
-          <p className='token-panel__value'>TOKEN: {token}</p>
-          <button
-            className='token-panel__button'
-            onClick={() => setToken(String(Date.now()))}
-          >
-            Obtener token
-          </button>
-        </div>
-      </div>
+      <CarShop />
       <UseReducePractice />
-      <div className='floating-panels'>
-        <UseRefPractice />
-        <StopWatch />
-        <UseMemoPractice />
-      </div>
+
       <section>
         <UserFilters
           filterByAll={filterByAll}
@@ -117,23 +104,27 @@ function App() {
           filterByInactive={filterByInactive}
           filter={filter}
         />
+
         <div className='element-box'>
           <UserStats
             all={users.length}
             active={userActives}
             inactive={userInactives}
           />
+
           <UserForm
             onAddUser={addUser}
             existEmail={emailExist}
             clearEmailError={clearEmailError}
-          ></UserForm>
+          />
         </div>
+
         <UserList
           users={visibleUsers}
           deleteUser={deleteUser}
           toggleUser={toggleUser}
         />
+
         <PlayerDashboard />
         <ProductSeacrh />
         <ApiUsers />
