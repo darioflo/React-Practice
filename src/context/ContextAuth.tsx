@@ -1,5 +1,6 @@
-import React, { createContext, useContext, useState } from 'react';
+import React, { createContext, useContext, useEffect, useState } from 'react';
 import type { AuthContextType } from '../types/AuthContextType';
+import { setAccessToken } from '../api/authToken';
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
@@ -18,6 +19,9 @@ export default function AuthProvider({
     setToken(null);
   };
   const isAuthenticated = token !== null;
+  useEffect(() => {
+    setAccessToken(token);
+  }, [token]);
   return (
     <AuthContext.Provider
       value={{ token, setToken, login, logout, isAuthenticated }}

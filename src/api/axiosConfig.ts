@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { getAccessToken } from './authToken';
 
 const api = axios.create({
   baseURL: 'https://jsonplaceholder.typicode.com',
@@ -17,6 +18,13 @@ const apiDrinks = axios.create({
 
 api.interceptors.request.use(config => {
   config.headers['X-App-Source'] = 'React-Logic-Lab';
+
+  const token = getAccessToken();
+
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`;
+  }
+
   return config;
 });
 

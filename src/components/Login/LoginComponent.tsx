@@ -2,9 +2,8 @@ import { useState } from 'react';
 import './Login.css';
 interface LoginProps {
   login: (email: string, password: string) => void;
-  logout: () => void;
 }
-export default function LoginComponent({ login, logout }: LoginProps) {
+export default function LoginComponent({ login }: LoginProps) {
   const [password, setPassword] = useState<string>('');
   const [email, setEmail] = useState<string>('');
 
@@ -54,9 +53,6 @@ export default function LoginComponent({ login, logout }: LoginProps) {
           <button type='submit' className='login-button'>
             Iniciar sesión
             <span>→</span>
-          </button>
-          <button className='login-button' onClick={logout}>
-            Cerrar sesión
           </button>
         </form>
 
