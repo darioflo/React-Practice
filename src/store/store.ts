@@ -11,9 +11,15 @@ const authStore = create<AuthState>()(set => ({
   token: null,
   isAuthenticated: false,
 
-  login: (email, password) => {},
+  login: (email, password) => {
+    if (email && password) {
+      set({ token: String(Date.now()), isAuthenticated: true });
+    }
+  },
 
-  logout: () => {}
+  logout: () => {
+    set({ token: null, isAuthenticated: false });
+  }
 }));
 
 export default authStore;

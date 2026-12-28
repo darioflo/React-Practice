@@ -11,8 +11,8 @@ import ProductSeacrh from './components/ProductSearch/ProductSearch';
 import PlayerDashboard from './components/PlayerDashboard/PlayerDashboard';
 import UseReducePractice from './components/UseReducePractice/UseReducePractice';
 import CarShop from './components/CarShop/CarShop';
-import { useAuth } from './context/ContextAuth';
 import LoginComponent from './components/Login/LoginComponent';
+import authStore from './store/store';
 
 function App() {
   const storedUsers = localStorage.getItem('users');
@@ -21,7 +21,8 @@ function App() {
   );
   const [filter, setFilter] = useState<UserFilter>('all');
   const [emailExist, setEmailExist] = useState<boolean>(false);
-  const { login, isAuthenticated } = useAuth();
+  const login = authStore(state => state.login);
+  const isAuthenticated = authStore(state => state.isAuthenticated);
 
   const addUser = (user: NewUser) => {
     const existEmail = users.some(userSaved => userSaved.email === user.email);
