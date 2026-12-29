@@ -21,7 +21,6 @@ function App() {
   );
   const [filter, setFilter] = useState<UserFilter>('all');
   const [emailExist, setEmailExist] = useState<boolean>(false);
-  const login = authStore(state => state.login);
   const isAuthenticated = authStore(state => state.isAuthenticated);
 
   const addUser = (user: NewUser) => {
@@ -92,7 +91,7 @@ function App() {
   }, [users]);
 
   return !isAuthenticated ? (
-    <LoginComponent login={login} />
+    <LoginComponent />
   ) : (
     <>
       <CarShop />

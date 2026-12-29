@@ -1,17 +1,18 @@
-import { useState } from 'react';
 import './Login.css';
-interface LoginProps {
-  login: (email: string, password: string) => void;
-}
-export default function LoginComponent({ login }: LoginProps) {
-  const [password, setPassword] = useState<string>('');
-  const [email, setEmail] = useState<string>('');
+import authStore from '../../store/store';
+import useForm from '../CustomHooks/useForm';
+
+export default function LoginComponent() {
+  const login = authStore(state => state.login);
+  const { values, updateField, resetForm } = useForm({
+    email: '',
+    password: ''
+  });
 
   const handleForm = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    login(email, password);
-    setEmail('');
-    setPassword('');
+    login(values.email, values.password);
+    resetForm();
   };
   return (
     <main className='login-page'>
@@ -32,8 +33,8 @@ export default function LoginComponent({ login }: LoginProps) {
               id='email'
               type='email'
               placeholder='ejemplo@correo.com'
-              onChange={e => setEmail(e.target.value)}
-              value={email}
+              onChange={e => updateField('email', e.target.value)}
+              value={values.email}
             />
           </div>
 
@@ -43,8 +44,8 @@ export default function LoginComponent({ login }: LoginProps) {
               id='password'
               type='password'
               placeholder='Introduce tu contraseña'
-              onChange={e => setPassword(e.target.value)}
-              value={password}
+              onChange={e => updateField('password', e.target.value)}
+              value={values.password}
             />
           </div>
 
